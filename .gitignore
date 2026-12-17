@@ -1,0 +1,4 @@
+*.exe
+/_scratch/
+__pycache__/
+hotkey.txt

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FloatPresenter 使用手册</title>
+<style>
+@font-face {font-family:Noto;src:url("../fonts/NotoSansSC.ttf");font-weight:100 900;font-display:swap}
+:root {color-scheme:light;--paper:#faf9f3;--ink:#1b3029;--muted:#50645b;--green:#195b46;--line:#d1ddd2;--mint:#e5eee4;--white:#fffefa}
+* {box-sizing:border-box}
+html {scroll-padding-top:62px}
+body {margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.78 Noto,"Microsoft YaHei UI",sans-serif}
+a {color:var(--green);text-underline-offset:4px}
+a:focus-visible {outline:2px solid #b14f3c;outline-offset:4px}
+h1,h2,h3,p,figure {margin:0}
+h1,h2,h3 {line-height:1.31;text-wrap:balance}
+p + p {margin-top:.65rem}
+code,kbd {font:500 .87em/1.4 "Cascadia Mono","Consolas",monospace}
+kbd {display:inline-block;white-space:nowrap;padding:2px 7px;border:1px solid #b7c7ba;border-radius:5px;background:var(--white);color:var(--ink)}
+.wrap {width:min(1096px,calc(100% - 64px));margin-inline:auto}
+header {position:sticky;z-index:2;top:0;background:var(--paper);border-bottom:1px solid var(--line)}
+header .wrap {min-height:55px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand {font:700 16px/1.2 "Segoe UI",sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+header nav {display:flex;gap:clamp(12px,3vw,30px);font-size:13px;flex-wrap:wrap}
+header nav a {text-decoration:none}
+header nav a:hover {text-decoration:underline}
+section {padding-block:62px;border-bottom:1px solid var(--line)}
+.hero {padding-block:76px 70px}
+.split {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(29px,6vw,76px)}
+.hero .split {grid-template-columns:1.06fr 1fr}
+.hero h1 {font-size:clamp(36px,5.4vw,69px);letter-spacing:-.065em;font-weight:760}
+.hero .lead {max-width:32em;margin-top:1.35rem;font-size:17px;color:var(--muted)}
+.hero .primary {display:inline-block;margin-top:26px;padding:9px 18px;border-radius:7px;background:var(--green);color:white;text-decoration:none}
+.hero .primary:hover {background:#103c2e}
+h2 {font-size:clamp(29px,3.8vw,45px);font-weight:720;letter-spacing:-.047em}
+h3 {font-size:20px;font-weight:650}
+h2 + p {margin-top:14px}
+figure {min-width:0}
+figure img {display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.slot {display:grid;place-content:center;text-align:center;gap:4px;padding:24px;min-height:clamp(180px,23vw,263px);border:1px dashed #a6bcad;border-radius:11px;background:linear-gradient(145deg,#eef4e9,#e2ece0);color:#3d584b}
+.slot strong {font-size:17px}
+.slot code {color:#556e60;overflow-wrap:anywhere}
+.slot-icon {width:39px;height:39px;justify-self:center;margin-bottom:6px;fill:none;stroke:#397360;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.try-key {display:flex;align-items:center;gap:14px;margin:22px 0 16px;color:var(--ink);font-weight:650}
+.try-key kbd {font-size:1.28rem;padding:6px 13px;border-bottom-width:3px}
+figcaption {margin-top:10px;color:var(--muted);font-size:13px;line-height:1.65}
+.steps {counter-reset:step;list-style:none;padding:0;margin:20px 0 0}
+.steps li {counter-increment:step;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.steps li::before {content:counter(step,decimal-leading-zero);font:600 13px/2.05 "Cascadia Mono",monospace;color:var(--green)}
+.steps b {display:block;font-weight:650}
+.steps span {color:var(--muted)}
+.reading {background:var(--white)}
+.shift {display:grid;grid-template-columns:.85fr 1.4fr;gap:clamp(25px,6vw,76px);margin-top:23px;align-items:start}
+.formats {margin:0;display:grid;gap:14px}
+.formats div {padding-bottom:13px;border-bottom:1px solid var(--line)}
+.formats dt {font-weight:660}
+.formats dd {margin:3px 0 0;color:var(--muted)}
+.tools {background:#1b332a;color:#f3f6ee}
+.tools .wrap > p {color:#d2dfd3}
+.tools .slot {min-height:214px}
+.tools figcaption {color:#d2dfd3}
+.tools .split {margin-top:27px;align-items:start}
+.ink-guide {margin:0;display:grid;gap:19px}
+.ink-guide dt {font-weight:700;margin-bottom:3px}
+.ink-guide dd {margin:0;color:#d2dfd3}
+.ink-guide kbd {margin-right:6px}
+.shortcuts {margin-top:25px;width:100%;border-collapse:collapse;text-align:left}
+.shortcuts th,.shortcuts td {padding:12px 14px;border-bottom:1px solid var(--line)}
+.shortcuts th {background:var(--mint);font-weight:650}
+.shortcuts td:first-child {width:54%}
+footer {padding:28px 0;color:var(--muted);font-size:13px}
+@media(max-width:760px) {
+ .wrap {width:calc(100% - 34px)}
+ header .wrap {align-items:flex-start;gap:14px;padding:10px 0}
+ header nav {gap:3px 13px}
+ header nav a {white-space:nowrap}
+ .split,.hero .split,.shift {grid-template-columns:1fr;gap:24px}
+ section,.hero {padding-block:42px}
+ .hero .lead {font-size:16px}
+}
+@media print {
+ header {position:static}
+ header nav,.hero .primary {display:none}
+ section,.hero {padding-block:24px}
+ figure,.formats div,.ink-guide div,tr {break-inside:avoid}
+ .tools {background:white;color:var(--ink)}
+ .tools .wrap > p,.tools dd,.tools figcaption {color:var(--muted)}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap"><a class="brand" href="#top">FloatPresenter</a>
+<nav aria-label="手册章节"><a href="#start">开始演示</a><a href="#read">悬浮阅读</a><a href="#compare">桌面拼贴板</a><a href="#keys">快捷键</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap split">
+<div><h1>从全屏讲解<br>切到现场操作</h1>
+<p class="lead">用同一份课件完成两种工作。先全屏把步骤讲清楚，再把当前页缩到桌面一角，给需要操作的窗口腾出位置。</p>
+<a class="primary" href="#start">完成一次演示</a></div>
+<figure><div class="slot"><svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h16v11H3z M3 8h16 M11 12h10v7H11z"/></svg><strong>截图 01 · 全屏与悬浮</strong><code>01-fullscreen-floating.png</code></div>
+<figcaption>同一页在全屏和桌面悬浮状态下的对照。保留一部分实机操作窗口作为参照。</figcaption></figure>
+</div></section>
+<section id="start"><div class="wrap split">
+<div><h2>先试试全屏和悬浮</h2>
+<div class="try-key"><kbd>F11</kbd><span>👆 现在试一下切换全屏和悬浮</span></div>
+<ol class="steps">
+<li><div><b>全屏讲解</b><span>按 <kbd>←</kbd> / <kbd>→</kbd> 或滚动翻页。把页面看成九宫格，点击左下格返回上一页，点击右下格进入下一页。内置引导只在第一页标出两个区域。</span></div></li>
+<li><div><b>切到桌面</b><span>按 <kbd>F11</kbd> 缩到当前屏幕左上角。按住底边中部可移动窗口，拖动右下角或在窗内按住 <kbd>Ctrl</kbd> 滚动鼠标滚轮可缩放。再按 <kbd>F11</kbd> 回到全屏。</span></div></li>
+</ol></div>
+<figure><div class="slot"><strong>截图 02 · 右下角提示</strong><code>02-zoom-tooltip.png</code></div>
+<figcaption>鼠标停在悬浮窗右下角留白处，显示 Ctrl + 滚轮的提示。悬停底边和菜单也有各自的操作说明。</figcaption></figure>
+</div></section>
+<section id="read" class="reading"><div class="wrap">
+<h2>边操作边查阅文档</h2>
+<p>用 TXT、HTML、Markdown、DOCX 或 EPUB 打开操作步骤。滚到需要的段落，拖选文字并按 <kbd>Ctrl+C</kbd> 复制，再用 <kbd>Ctrl+V</kbd> 粘贴到记事本。在悬浮时也可以点 <a href="https://example.org/">示例链接</a> 试一下。</p>
+<div class="shift">
+<dl class="formats">
+<div><dt>TXT</dt><dd>直接显示文本，适合短清单和口播稿。</dd></div>
+<div><dt>HTML、Markdown、DOCX、EPUB</dt><dd>使用 Pandoc 转为只读排版，支持标题、段落、列表、简单表格和网页链接。EPUB 需无 DRM。</dd></div>
+<div><dt>PDF、PPT、PPTX</dt><dd>按页播放。悬浮窗口随当前页比例变化。有文字层的页面可以直接拖选复制。PPT 使用本机 PowerPoint 转换为静态页。</dd></div>
+</dl>
+<figure><div class="slot"><svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z M15 3v4h4 M8 10h7m-7 4h4m4-1v6"/></svg><strong>截图 03 · 选中并复制</strong><code>03-select-text.png</code></div>
+<figcaption>用内置示例目录中的任意文档，选中一两行并保留可见的选区。</figcaption></figure>
+</div></div></section>
+<section id="compare" class="tools"><div class="wrap">
+<h2>把素材摆成一张桌面拼贴板</h2>
+<p>把参考截图、口播提示、几张素材图放到顺手的位置。指向桌面空白处，再按 <kbd>Ctrl+Shift+V</kbd> 固定剪贴板内容。</p>
+<div class="split">
+<figure><div class="slot"><svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h16v15H3z M5 8h6v6H5z M13 9h7v7h-7z M6 12l2-2 2 2"/></svg><strong>截图 04 · 桌面拼贴和画笔</strong><code>04-compare-and-mark.png</code></div>
+<figcaption>用一张截图、一条短便签和少量画笔标记展示拼贴。需要对照时，再并排加第二张图。</figcaption></figure>
+<dl class="ink-guide">
+<div><dt>调整截图</dt><dd>在截图上滚动鼠标滚轮可缩放。拖动截图可调整它在桌面上的位置。</dd></div>
+<div><dt>荧光笔</dt><dd><kbd>Ctrl+Shift+H</kbd> 开启。在截图或悬浮窗上标记会跟随元素。画笔开启时，右键该元素可清除它的标记。</dd></div>
+<div><dt>激光笔</dt><dd><kbd>Ctrl+Shift+L</kbd> 开启。连续写几笔时，笔迹跟着最后一次停笔计时。停笔 1 秒后整组笔迹开始淡出。</dd></div>
+<div><dt>回到常规操作</dt><dd>按 <kbd>Esc</kbd> 退出画笔。用 <kbd>Ctrl+Shift+Del</kbd> 清除桌面空白处的荧光笔标记。</dd></div>
+</dl></div>
+</div></section>
+<section id="keys"><div class="wrap">
+<h2>现在打开自己的文档</h2><p>先按 <kbd>F1</kbd> 打开控制菜单，看看画笔、截图和悬浮窗设置在哪里。看完按 <kbd>Esc</kbd> 收起。</p>
+<div class="try-key"><kbd>Ctrl+O</kbd><span>📂 选择一份要演示的文件</span></div>
+<p>自己制作课件时，可参考 <a href="../examples/05-html-slides.html">两页 HTML 示例</a> 和 <a href="html-slides.md">分页结构与 AI 提示词</a>。</p><h3>常用快捷键</h3>
+<table class="shortcuts"><thead><tr><th scope="col">操作</th><th scope="col">按键</th></tr></thead>
+<tbody>
+<tr><td>打开演示文档</td><td><kbd>Ctrl+O</kbd></td></tr>
+<tr><td>全屏与悬浮切换</td><td><kbd>F11</kbd></td></tr>
+<tr><td>打开控制菜单</td><td><kbd>F1</kbd></td></tr>
+<tr><td>上一页 / 下一页</td><td><kbd>←</kbd> / <kbd>→</kbd>，也可滚动</td></tr><tr><td>缩放悬浮窗</td><td><kbd>Ctrl</kbd> + 滚轮</td></tr>
+<tr><td>复制文档选区</td><td><kbd>Ctrl+C</kbd></td></tr>
+<tr><td>固定剪贴板内容</td><td><kbd>Ctrl+Shift+V</kbd></td></tr>
+<tr><td>退出画笔</td><td><kbd>Esc</kbd></td></tr>
+</tbody></table>
+</div></section>
+</main>
+<footer class="wrap">FloatPresenter 使用手册 · <a href="../README.md">项目与安装说明</a> · 感谢 <a href="https://pandoc.org/">Pandoc</a> 和 <a href="https://github.github.com/gfm/">GitHub Flavored Markdown</a> 提供转换工具与规范。</footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>整理会议记录 · 分页示例</title>
+<!-- Adapted from Editorial Forest by Zara Zhang. MIT, see ../docs/editorial-forest-license.txt. -->
+<style>
+  :root {
+    --blue: #245dcd;
+    --deep: #101a34;
+    --tint: #254fa9;
+    --aqua: #9deff1;
+    --cloud: #f0f6ff;
+    --pale: #dbeafe;
+    --ink: #142443;
+    --display: "Inter", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cloud); color: var(--ink); font: 1.24rem/1.65 system-ui, sans-serif; }
+  main { width: min(1200px, 100%); margin-inline: auto; }
+  section { display: grid; align-content: start; min-height: min(720px, 68vw); padding: clamp(34px, 7vw, 92px); background: var(--cloud); }
+  .cover { background: var(--cloud); color: var(--ink); }
+  .label { color: var(--blue); padding-bottom: .8rem; border-bottom: 1px solid #b5c9ed; font: 600 .87rem/1.4 var(--mono); letter-spacing: .14em; }
+  .cover .label { color: var(--blue); border-color: #b5c9ed; }
+  .content { width: min(730px, 100%); }
+  h1, h2 { margin: .6em 0 .47em; color: var(--blue); font: 600 clamp(2.8rem, 7vw, 5.5rem)/1.06 var(--display); letter-spacing: -.04em; }
+  .cover h1 { color: var(--blue); }
+  p { margin-block: 0 1em; }
+  .try { margin-top: 1rem; padding: .75rem 1rem; border-left: 3px solid var(--blue); background: var(--pale); }
+  kbd, code { font: .88em var(--mono); }
+  kbd { display: inline-block; padding: 2px 7px; color: var(--blue); background: white; }
+  code { background: var(--pale); padding: 2px 5px; }
+  a { color: var(--blue); text-underline-offset: 4px; }
+  ol { margin-block: 0 1.25rem; padding-inline-start: 1.5rem; }
+  @media print { body { background: white; } main { width: auto; } section { break-after: page; } section:last-child { break-after: auto; } }
+</style>
+</head>
+<body>
+<main>
+  <section data-slide class="cover">
+    <div class="label">演示练习</div>
+    <div class="content">
+      <h1>整理会议记录</h1>
+      <p>把会议标题、日期和负责人写在同一处，方便团队接着处理。</p>
+      <p class="try">拖选这句话，再按 <kbd>Ctrl+C</kbd> 试着复制正文。</p>
+    </div>
+  </section>
+
+  <section data-slide>
+    <div class="label">交接前检查</div>
+    <div class="content">
+      <h2>把下一步交给团队</h2>
+      <ol>
+        <li>把日期放到文件名开头。</li>
+        <li>标出下一步和负责人。</li>
+        <li>打开<a href="https://example.org/">示例链接</a>，检查悬浮时能否访问。</li>
+      </ol>
+      <p>命名示例 <code>2026-12-17-weekly-notes.md</code></p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

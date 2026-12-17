@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<deck>
+  <slide section="新手引导" title="先试试全屏和悬浮" art="window">
+    <p>讲解时用全屏，动手时把这页留在桌面角落。</p>
+    <hint key="F11" emoji="👆" detail="现在按一下，看看这页会移到哪里。" floating="已经切到悬浮。再按一次可回到全屏。" />
+    <step title="按 F11 在两种尺寸之间切换" />
+    <step title="用左右键、滚轮或底角导航区翻页" />
+  </slide>
+  <slide section="悬浮阅读" title="边看文档，边操作" art="read">
+    <p>把这页悬浮在一旁，然后跟着做一遍。</p>
+    <hint key="Ctrl+C" emoji="✍" detail="拖选下面这句话并复制。" />
+    <sample>先核对文件名，再把会议记录放进共享文件夹。</sample>
+    <action>1. 用 Ctrl+V 把复制的句子粘贴到记事本或其他应用。</action>
+    <action>2. 点开<link url="https://example.org/">示例链接</link>，看看悬浮窗是否还在桌面上。</action>
+    <step title="拖选试读句，按 Ctrl+C 复制" />
+    <step title="在其他应用中粘贴，再试试示例链接" />
+  </slide>
+  <slide section="桌面拼贴板" title="把手边素材摆到桌面上" art="board">
+    <p>固定一张截图、一段口播提示或几张图。拖到顺手的位置，可以做临时参考、讲解示意或前后对照。</p>
+    <hint key="Ctrl+Shift+V" emoji="📌" detail="复制一张图或一句话，指向桌面空白处，再按快捷键。" />
+    <step title="在鼠标位置固定截图或文字" />
+  </slide>
+  <slide section="继续你的演示" title="打开一份自己的文档" art="open">
+    <p>先打开控制菜单，找到画笔、截图和悬浮窗大小。</p>
+    <hint key="F1" emoji="⌨" detail="打开控制菜单。看完按 Esc 收起。" />
+    <hint key="Ctrl+O" emoji="📂" detail="选一份自己的演示文档，开始演示。" />
+    <step title="按 F1 打开菜单，按 Esc 收起" />
+    <step title="按 Ctrl+O 打开自己的文档" />
+  </slide>
+</deck>
