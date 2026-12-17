@@ -40,7 +40,7 @@ sealed class ReadingDocument
         }
 
         string format = extension == ".docx" ? "docx" : extension == ".epub" ? "epub" : extension == ".html" || extension == ".htm" ? "html" : "gfm";
-        var filter = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "html-pages.lua");
+        var filter = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "tools", "html-pages.lua");
         var options = format == "html" ? " --lua-filter \"" + filter + "\"" : "";
         var settings = new ProcessStartInfo("pandoc.exe", "-f " + format + " -t docbook5" + options + " \"" + path + "\"") {
             CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true,

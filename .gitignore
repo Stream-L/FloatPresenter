@@ -1,4 +1,5 @@
 *.exe
 /_scratch/
+/dist/
 __pycache__/
 hotkey.txt

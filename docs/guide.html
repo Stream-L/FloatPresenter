@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FloatPresenter 使用手册</title>
+<title>浮窗演示使用手册</title>
 <style>
-@font-face {font-family:Noto;src:url("../fonts/NotoSansSC.ttf");font-weight:100 900;font-display:swap}
+@font-face {font-family:Noto;src:url("../fonts/NotoSansSC.ttf"),url("../assets/fonts/NotoSansSC.ttf");font-weight:100 900;font-display:swap}
 :root {color-scheme:light;--paper:#faf9f3;--ink:#1b3029;--muted:#50645b;--green:#195b46;--line:#d1ddd2;--mint:#e5eee4;--white:#fffefa}
 * {box-sizing:border-box}
 html {scroll-padding-top:62px}
@@ -89,7 +89,7 @@ footer {padding:28px 0;color:var(--muted);font-size:13px}
 </style>
 </head>
 <body id="top">
-<header><div class="wrap"><a class="brand" href="#top">FloatPresenter</a>
+<header><div class="wrap"><a class="brand" href="#top">浮窗演示</a>
 <nav aria-label="手册章节"><a href="#start">开始演示</a><a href="#read">悬浮阅读</a><a href="#compare">桌面拼贴板</a><a href="#keys">快捷键</a></nav>
 </div></header>
 <main>
@@ -132,7 +132,8 @@ footer {padding:28px 0;color:var(--muted);font-size:13px}
 <div><dt>调整截图</dt><dd>在截图上滚动鼠标滚轮可缩放。拖动截图可调整它在桌面上的位置。</dd></div>
 <div><dt>荧光笔</dt><dd><kbd>Ctrl+Shift+H</kbd> 开启。在截图或悬浮窗上标记会跟随元素。画笔开启时，右键该元素可清除它的标记。</dd></div>
 <div><dt>激光笔</dt><dd><kbd>Ctrl+Shift+L</kbd> 开启。连续写几笔时，笔迹跟着最后一次停笔计时。停笔 1 秒后整组笔迹开始淡出。</dd></div>
-<div><dt>回到常规操作</dt><dd>按 <kbd>Esc</kbd> 退出画笔。用 <kbd>Ctrl+Shift+Del</kbd> 清除桌面空白处的荧光笔标记。</dd></div>
+<div><dt>擦除荧光笔</dt><dd>保持批注开启，右键浮窗、截图或便签可清除该元素的全部笔迹。右键桌面空白处，或按 <kbd>Ctrl+Shift+Del</kbd>，可清除桌面笔迹。退出画笔后，也可从截图的右键菜单选择「清除这张图的标记」。</dd></div>
+<div><dt>退出画笔</dt><dd>按 <kbd>Esc</kbd> 回到常规操作。激光笔迹会立即消失，荧光笔迹可用上面的方式擦除。</dd></div>
 </dl></div>
 </div></section>
 <section id="keys"><div class="wrap">
@@ -147,10 +148,11 @@ footer {padding:28px 0;color:var(--muted);font-size:13px}
 <tr><td>上一页 / 下一页</td><td><kbd>←</kbd> / <kbd>→</kbd>，也可滚动</td></tr><tr><td>缩放悬浮窗</td><td><kbd>Ctrl</kbd> + 滚轮</td></tr>
 <tr><td>复制文档选区</td><td><kbd>Ctrl+C</kbd></td></tr>
 <tr><td>固定剪贴板内容</td><td><kbd>Ctrl+Shift+V</kbd></td></tr>
+<tr><td>清除桌面笔迹</td><td><kbd>Ctrl+Shift+Del</kbd></td></tr>
 <tr><td>退出画笔</td><td><kbd>Esc</kbd></td></tr>
 </tbody></table>
 </div></section>
 </main>
-<footer class="wrap">FloatPresenter 使用手册 · <a href="../README.md">项目与安装说明</a> · 感谢 <a href="https://pandoc.org/">Pandoc</a> 和 <a href="https://github.github.com/gfm/">GitHub Flavored Markdown</a> 提供转换工具与规范。</footer>
+<footer class="wrap">浮窗演示使用手册 · <a href="../README.md">项目与安装说明</a> · 感谢 <a href="https://pandoc.org/">Pandoc</a> 和 <a href="https://github.github.com/gfm/">GitHub Flavored Markdown</a> 提供转换工具与规范。</footer>
 </body>
 </html>

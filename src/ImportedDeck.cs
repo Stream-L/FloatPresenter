@@ -50,7 +50,7 @@ sealed class ImportedDeck : IDisposable
 
     static void RunRenderer(string pdf, string directory)
     {
-        var renderer = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ImportSlides.py");
+        var renderer = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "tools", "ImportSlides.py");
         foreach (var python in new[] { "python.exe", "py.exe" })
         {
             var settings = new ProcessStartInfo(python, Quote(renderer) + " " + Quote(pdf) + " " + Quote(directory)) {

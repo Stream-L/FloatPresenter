@@ -50,10 +50,10 @@ HTML 中的普通文字可以选中和复制，无需特定标签。用 `h1`、`
 
 ```powershell
 # 普通文档
-./Convert-Markdown.ps1 ./notes.md ./notes.html
+./scripts/Convert-Markdown.ps1 ./notes.md ./notes.html
 
 # 用一级标题划分页，每个一级标题开始新的一页
-./Convert-Markdown.ps1 ./examples/06-markdown-slides.md ./slides.html -Slides
+./scripts/Convert-Markdown.ps1 ./examples/06-markdown-slides.md ./slides.html -Slides
 ```
 
 生成的 HTML 可用浏览器打开，也可以用 `Ctrl+O` 在 FloatPresenter 中导入。课件里引用的图片按输入文件中的路径查找。

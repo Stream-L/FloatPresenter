@@ -23,6 +23,7 @@ using Screen = System.Windows.Forms.Screen;
 
 sealed class Presenter : Window
 {
+    const string AppName = "浮窗演示";
     internal static readonly Brush Ink = Paint("#202C2A");
     internal static readonly Brush Muted = Paint("#517069");
     internal static readonly Brush Accent = Paint("#9A352B");
@@ -128,7 +129,7 @@ sealed class Presenter : Window
                 File.WriteAllText(Path.Combine(args[2], "import-error.txt"), error.ToString());
             else if (args.Length == 2)
                 File.WriteAllText(args[0] == "--clipboard-formats" ? args[1] : Path.Combine(args[1], "error.txt"), error.ToString());
-            else MessageBox.Show(error.Message, "FloatPresenter");
+            else MessageBox.Show(error.Message, AppName);
             return 1;
         }
     }
@@ -138,7 +139,7 @@ sealed class Presenter : Window
         using (var source = GetType().Assembly.GetManifestResourceStream("course.xml"))
             pages = XDocument.Load(source).Root.Elements("slide").ToArray();
 
-        Title = "FloatPresenter";
+        Title = AppName;
         using (var icon = GetType().Assembly.GetManifestResourceStream("app.ico"))
             Icon = BitmapFrame.Create(icon, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
         ShowInTaskbar = true;
@@ -529,7 +530,8 @@ sealed class Presenter : Window
         page = step = 0;
         wholePage = true;
         guideMarks.Clear();
-        Title = deck != null ? deck.Title + " · FloatPresenter" : text != null ? text.Title + " · FloatPresenter" : "FloatPresenter";
+        string documentTitle = deck != null ? deck.Title : text != null ? text.Title : null;
+        Title = documentTitle == null ? AppName : documentTitle + " · " + AppName;
         Refresh();
     }
 
@@ -836,6 +838,9 @@ sealed class Presenter : Window
         AddCommand(marks, "荧光笔", "Ctrl+Shift+H", () => SwitchBoard(false));
         AddCommand(marks, "激光笔", "Ctrl+Shift+L", () => SwitchBoard(true));
         AddCommand(marks, "清除桌面笔迹", "Ctrl+Shift+Del", () => { if (board != null) board.ClearDesktop(); });
+        var eraseHint = Text("批注开启时右键清除所在区域", 11, Muted);
+        eraseHint.Margin = new Thickness(9, 3, 9, 5);
+        marks.Children.Add(eraseHint);
         if (floating)
         {
             var zoom = ToolGroup(actions, "悬浮窗显示");
