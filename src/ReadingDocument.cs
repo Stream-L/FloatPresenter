@@ -27,6 +27,18 @@ sealed class ReadingDocument
         pages = markup == null ? new XElement[0] : markup.Elements("presentation-page").ToArray();
     }
 
+    internal static ReadingDocument LoadUserGuide(string htmlPath)
+    {
+        var pagesPath = Path.ChangeExtension(htmlPath, ".pages.docbook");
+        return FromDocBook("浮窗演示使用手册", File.ReadAllText(pagesPath, Encoding.UTF8));
+    }
+
+    static ReadingDocument FromDocBook(string title, string xml)
+    {
+        return new ReadingDocument(title, null,
+            XElement.Parse("<document xmlns:xlink=\"http://www.w3.org/1999/xlink\">" + xml + "</document>", LoadOptions.PreserveWhitespace));
+    }
+
     internal static ReadingDocument Load(string path)
     {
         string extension = Path.GetExtension(path).ToLowerInvariant();
@@ -62,8 +74,7 @@ sealed class ReadingDocument
             var xml = converter.StandardOutput.ReadToEnd();
             converter.WaitForExit();
             if (converter.ExitCode != 0) throw new InvalidDataException(errors.GetAwaiter().GetResult().Trim());
-            return new ReadingDocument(title, null,
-                XElement.Parse("<document xmlns:xlink=\"http://www.w3.org/1999/xlink\">" + xml + "</document>", LoadOptions.PreserveWhitespace));
+            return FromDocBook(title, xml);
         }
     }
 
@@ -115,6 +126,12 @@ sealed class ReadingDocument
                 case "para":
                 case "simpara":
                     output.Add(MakeParagraph(element, open));
+                    break;
+                case "term":
+                    var term = MakeParagraph(element, open);
+                    term.FontWeight = FontWeights.SemiBold;
+                    term.Margin = new Thickness(0, 4, 0, 2);
+                    output.Add(term);
                     break;
                 case "programlisting":
                 case "screen":

@@ -21,9 +21,10 @@ using System.Threading;
 using Microsoft.Win32;
 using Screen = System.Windows.Forms.Screen;
 
-sealed class Presenter : Window
+sealed partial class Presenter : Window
 {
     const string AppName = "浮窗演示";
+    static readonly string UserGuidePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "docs", "guide.html");
     internal static readonly Brush Ink = Paint("#202C2A");
     internal static readonly Brush Muted = Paint("#517069");
     internal static readonly Brush Accent = Paint("#9A352B");
@@ -138,6 +139,7 @@ sealed class Presenter : Window
     {
         using (var source = GetType().Assembly.GetManifestResourceStream("course.xml"))
             pages = XDocument.Load(source).Root.Elements("slide").ToArray();
+        LoadDeckNotes(null);
 
         Title = AppName;
         using (var icon = GetType().Assembly.GetManifestResourceStream("app.ico"))
@@ -170,13 +172,15 @@ sealed class Presenter : Window
         AddHandler(MouseLeftButtonUpEvent, new MouseButtonEventHandler(OnPageRelease), true);
         zoomTimer.Tick += delegate { UpdateZoom(); };
         Application.Current.Deactivated += OnAppDeactivated;
-        Closing += delegate {
+        Closing += delegate(object sender, System.ComponentModel.CancelEventArgs e) {
+            if (!ConfirmNotesChange()) { e.Cancel = true; return; }
             shuttingDown = true;
             DesktopInput.SetNonFullscreen(this, true);
             Topmost = false;
             zoomTimer.Stop();
             Application.Current.Deactivated -= OnAppDeactivated;
             CloseMenu();
+            if (notesWindow != null) notesWindow.CloseNotes();
             if (desktopInput != null) desktopInput.Dispose();
             if (board != null) board.Close();
             if (imported != null) imported.Dispose();
@@ -464,16 +468,7 @@ sealed class Presenter : Window
 
     void OpenUserGuide()
     {
-        var guide = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "docs", "guide.html");
-        if (!File.Exists(guide))
-        {
-            ShowNotice("在程序目录的 docs 文件夹中查找 guide.html。");
-            return;
-        }
-        EnterFloating(delegate {
-            try { Process.Start(new ProcessStartInfo(guide) { UseShellExecute = true }); }
-            catch (System.ComponentModel.Win32Exception error) { ShowNotice(error.Message); }
-        });
+        LoadDeck(UserGuidePath);
     }
 
     void OpenDeckDialog()
@@ -494,11 +489,15 @@ sealed class Presenter : Window
         var worker = new Thread(delegate() {
             ImportedDeck result = null;
             ReadingDocument text = null;
+            string file = null;
             string failure = null;
+            bool isUserGuide = false;
             try
             {
-                var file = Path.GetFullPath(path);
-                if (new[] { ".txt", ".md", ".markdown", ".docx", ".epub", ".html", ".htm" }.Contains(Path.GetExtension(file), StringComparer.OrdinalIgnoreCase))
+                file = Path.GetFullPath(path);
+                isUserGuide = String.Equals(file, UserGuidePath, StringComparison.OrdinalIgnoreCase);
+                if (isUserGuide) text = ReadingDocument.LoadUserGuide(file);
+                else if (new[] { ".txt", ".md", ".markdown", ".docx", ".epub", ".html", ".htm" }.Contains(Path.GetExtension(file), StringComparer.OrdinalIgnoreCase))
                     text = ReadingDocument.Load(file);
                 else result = ImportedDeck.Load(file);
             }
@@ -508,9 +507,18 @@ sealed class Presenter : Window
             {
                 Dispatcher.Invoke(new Action(delegate {
                     if (shuttingDown) { if (result != null) result.Dispose(); return; }
-                    importing = false;
-                    if (result != null || text != null) UseDeck(result, text);
-                    else MessageBox.Show(this, failure, "打开课件失败", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    try
+                    {
+                        if (result == null && text == null)
+                            MessageBox.Show(this, failure, "打开课件失败", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        else if (ConfirmNotesChange())
+                        {
+                            UseDeck(result, text, file);
+                            if (isUserGuide) ShowNotesWindow(true);
+                        }
+                        else if (result != null) result.Dispose();
+                    }
+                    finally { importing = false; }
                 }));
             }
             catch (OperationCanceledException) { if (result != null) result.Dispose(); }
@@ -519,7 +527,7 @@ sealed class Presenter : Window
         worker.Start();
     }
 
-    void UseDeck(ImportedDeck deck, ReadingDocument text = null)
+    void UseDeck(ImportedDeck deck, ReadingDocument text = null, string path = null)
     {
         var previous = imported;
         imported = deck;
@@ -532,7 +540,11 @@ sealed class Presenter : Window
         guideMarks.Clear();
         string documentTitle = deck != null ? deck.Title : text != null ? text.Title : null;
         Title = documentTitle == null ? AppName : documentTitle + " · " + AppName;
+        deckPath = path;
+        var warning = LoadDeckNotes(deck);
+        UpdateNotesPage();
         Refresh();
+        if (warning != null) ShowNotice(warning);
     }
 
     static readonly Brush Blue = Paint("#245DCD");
@@ -823,8 +835,11 @@ sealed class Presenter : Window
         var actions = new StackPanel { Margin = new Thickness(7) };
         AddCommand(actions, floating ? "回到全屏" : "切为悬浮", "F11", ToggleMode);
         AddCommand(actions, "打开演示文档", "Ctrl+O", OpenDeckDialog);
+        AddCommand(actions, notesWindow != null && notesWindow.IsVisible ? "隐藏讲稿" : "显示讲稿", "F2", ToggleNotes);
         AddCommand(actions, "使用说明", "", OpenUserGuide);
-        if (imported != null || reading != null) AddCommand(actions, "回到功能演示", "", () => UseDeck(null));
+        if (imported != null || reading != null) AddCommand(actions, "回到功能演示", "", delegate {
+            if (!importing && ConfirmNotesChange()) UseDeck(null);
+        });
         if (IsPaged)
         {
             AddCommand(actions, "上一页", "←", () => Navigate(-1));
@@ -1087,6 +1102,7 @@ sealed class Presenter : Window
         if (!IsPaged || moving || next < 0 || next >= SlideCount || next == page) return;
         page = next;
         step = 0;
+        UpdateNotesPage();
         Refresh();
     }
 
@@ -1384,6 +1400,8 @@ sealed class Presenter : Window
         var mods = Keyboard.Modifiers;
         var key = e.Key == Key.System ? e.SystemKey : e.Key;
         if (key == Key.O && mods == ModifierKeys.Control) OpenDeckDialog();
+        else if (key == Key.F2 && mods == ModifierKeys.None && !e.IsRepeat) ToggleNotes();
+        else if (key == Key.S && mods == ModifierKeys.Control && notesWindow != null && notesWindow.IsVisible) SaveNotes(false);
         else if (key == Key.F11 && mods == ModifierKeys.None) ToggleMode();
         else if (key == Key.F1 && mods == ModifierKeys.None) ToggleMenu();
         else if (key == Key.Escape && board != null && board.Active) StopBoard();

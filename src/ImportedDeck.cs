@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -11,6 +12,8 @@ sealed class ImportedDeck : IDisposable
     readonly string directory;
     internal readonly XElement[] Pages;
     internal readonly string Title;
+    internal string[] PowerPointNotes { get; private set; }
+    internal string NotesWarning { get; private set; }
 
     ImportedDeck(string directory, string title)
     {
@@ -33,13 +36,25 @@ sealed class ImportedDeck : IDisposable
         try
         {
             var pdf = file;
+            var notes = new List<string>();
+            var visibleNotes = new List<string>();
+            string notesWarning = null;
             if (extension != ".pdf")
             {
                 pdf = Path.Combine(temp, "slides.pdf");
-                ExportPowerPoint(file, pdf);
+                notesWarning = ExportPowerPoint(file, pdf, notes, visibleNotes);
             }
             RunRenderer(pdf, temp);
-            return new ImportedDeck(temp, Path.GetFileNameWithoutExtension(file));
+            var result = new ImportedDeck(temp, Path.GetFileNameWithoutExtension(file));
+            if (notesWarning == null && notes.Any(note => !String.IsNullOrWhiteSpace(note)))
+            {
+                // PDF export can omit hidden slides. Match the exported page sequence before exposing notes.
+                if (result.Pages.Length == notes.Count) result.PowerPointNotes = notes.ToArray();
+                else if (result.Pages.Length == visibleNotes.Count) result.PowerPointNotes = visibleNotes.ToArray();
+                else notesWarning = "PowerPoint 页备注与导出的页数不一致。";
+            }
+            result.NotesWarning = notesWarning;
+            return result;
         }
         catch
         {
@@ -78,7 +93,7 @@ sealed class ImportedDeck : IDisposable
 
     static string Quote(string path) { return "\"" + path + "\""; }
 
-    static void ExportPowerPoint(string file, string pdf)
+    static string ExportPowerPoint(string file, string pdf, List<string> notes, List<string> visibleNotes)
     {
         var type = Type.GetTypeFromProgID("PowerPoint.Application");
         if (type == null) throw new InvalidOperationException("打开 PPT 需要安装 Microsoft PowerPoint。");
@@ -96,6 +111,9 @@ sealed class ImportedDeck : IDisposable
             }
             finally { app.AutomationSecurity = security; }
             deck.SaveCopyAs(pdf, 32);
+            try { ReadPowerPointNotes(deck, notes, visibleNotes); }
+            catch (COMException error) { return "无法读取 PowerPoint 页备注。" + error.Message; }
+            return null;
         }
         finally
         {
@@ -107,6 +125,77 @@ sealed class ImportedDeck : IDisposable
             if (presentations != null) Marshal.FinalReleaseComObject(presentations);
             Marshal.FinalReleaseComObject(app);
         }
+    }
+
+    static void ReadPowerPointNotes(dynamic deck, List<string> notes, List<string> visibleNotes)
+    {
+        dynamic slides = deck.Slides;
+        try
+        {
+            for (int i = 1; i <= (int)slides.Count; i++)
+            {
+                dynamic slide = slides.Item(i);
+                dynamic transition = null;
+                try
+                {
+                    string text = ReadNotesBody(slide);
+                    notes.Add(text);
+                    transition = slide.SlideShowTransition;
+                    if ((int)transition.Hidden == 0) visibleNotes.Add(text);
+                }
+                finally
+                {
+                    Release(transition);
+                    Release(slide);
+                }
+            }
+        }
+        finally { Release(slides); }
+    }
+
+    static string ReadNotesBody(dynamic slide)
+    {
+        dynamic page = null, shapes = null, placeholders = null;
+        try
+        {
+            page = slide.NotesPage;
+            shapes = page.Shapes;
+            placeholders = shapes.Placeholders;
+            for (int i = 1; i <= (int)placeholders.Count; i++)
+            {
+                dynamic shape = null, format = null, frame = null, range = null;
+                try
+                {
+                    shape = placeholders.Item(i);
+                    format = shape.PlaceholderFormat;
+                    const int notesBody = 2;
+                    if ((int)format.Type != notesBody) continue;
+                    frame = shape.TextFrame;
+                    if ((int)frame.HasText == 0) return "";
+                    range = frame.TextRange;
+                    return ((string)range.Text).Replace('\v', '\n');
+                }
+                finally
+                {
+                    Release(range);
+                    Release(frame);
+                    Release(format);
+                    Release(shape);
+                }
+            }
+            return "";
+        }
+        finally
+        {
+            Release(placeholders);
+            Release(shapes);
+            Release(page);
+        }
+    }
+
+    static void Release(object value)
+    {
+        if (value != null) Marshal.ReleaseComObject(value);
     }
 
     static void CleanDirectory(string path)

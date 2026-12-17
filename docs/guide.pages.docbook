@@ -1,0 +1,372 @@
+<presentation-page>
+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="从全屏讲解-切到现场操作">
+  <title>从全屏讲解
+  切到现场操作</title>
+  <para>
+    先全屏把步骤讲清楚，再把当前页缩到桌面一角。应用里的讲稿会随手册自动打开，用讲稿窗页码两侧的箭头可以同步翻页。
+  </para>
+  <link linkend="start" role="primary">完成一次演示</link>
+</section>
+<figure>
+  <title>同一页在全屏和桌面悬浮状态下的对照。保留一部分实机操作窗口作为参照。</title>
+  <para>
+    <inlinemediaobject>
+      <imageobject>
+        <imagedata fileref="data:image/svg+xml;base64,PHN2ZyBjbGFzcz0ic2xvdC1pY29uIiB2aWV3Ym94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNMyA1aDE2djExSDN6IE0zIDhoMTYgTTExIDEyaDEwdjdIMTF6IiAvPjwvc3ZnPg==" role="slot-icon" />
+      </imageobject>
+    </inlinemediaobject><emphasis role="strong">截图 01 ·
+    全屏与悬浮</emphasis><literal>01-fullscreen-floating.png</literal>
+  </para>
+</figure>
+</presentation-page>
+<presentation-page>
+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="先试试全屏和悬浮">
+  <title>先试试全屏和悬浮</title>
+  <para>
+    F11👆 现在试一下切换全屏和悬浮
+  </para>
+  <orderedlist>
+    <listitem>
+      <para>
+        <emphasis role="strong">全屏讲解</emphasis>按 ← / →
+        或滚动翻页。把页面看成九宫格，点击左下格返回上一页，点击右下格进入下一页。内置引导只在第一页标出两个区域。
+      </para>
+    </listitem>
+    <listitem>
+      <para>
+        <emphasis role="strong">切到桌面</emphasis>按 F11
+        缩到当前屏幕左上角。按住底边中部可移动窗口，拖动右下角或在窗内按住
+        Ctrl 滚动鼠标滚轮可缩放。再按 F11 回到全屏。
+      </para>
+    </listitem>
+  </orderedlist>
+</section>
+<figure>
+  <title>鼠标停在悬浮窗右下角留白处，显示 Ctrl +
+  滚轮的提示。悬停底边和菜单也有各自的操作说明。</title>
+  <para>
+    <emphasis role="strong">截图 02 ·
+    右下角提示</emphasis><literal>02-zoom-tooltip.png</literal>
+  </para>
+</figure>
+</presentation-page>
+<presentation-page>
+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="边操作边查阅文档">
+  <title>边操作边查阅文档</title>
+  <para>
+    用 TXT、HTML、Markdown、DOCX 或 EPUB
+    打开操作步骤。滚到需要的段落，拖选文字并按 Ctrl+C 复制，再用 Ctrl+V
+    粘贴到记事本。在悬浮时也可以点
+    <link xlink:href="https://example.org/">示例链接</link> 试一下。
+  </para>
+  <variablelist spacing="compact">
+    <varlistentry>
+      <term>
+        TXT
+      </term>
+      <listitem>
+        <para>
+          直接显示文本，适合短清单和口播稿。
+        </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        HTML、Markdown、DOCX、EPUB
+      </term>
+      <listitem>
+        <para>
+          使用 Pandoc
+          转为只读排版，支持标题、段落、列表、简单表格和网页链接。EPUB
+          需无 DRM。
+        </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        PDF、PPT、PPTX
+      </term>
+      <listitem>
+        <para>
+          按页播放。悬浮窗口随当前页比例变化。有文字层的页面可以直接拖选复制。PPT
+          使用本机 PowerPoint 转换为静态页。
+        </para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+  <figure>
+    <title>用内置示例目录中的任意文档，选中一两行并保留可见的选区。</title>
+    <para>
+      <inlinemediaobject>
+        <imageobject>
+          <imagedata fileref="data:image/svg+xml;base64,PHN2ZyBjbGFzcz0ic2xvdC1pY29uIiB2aWV3Ym94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNNSAzaDEwbDQgNHYxNEg1eiBNMTUgM3Y0aDQgTTggMTBoN20tNyA0aDRtNC0xdjYiIC8+PC9zdmc+" role="slot-icon" />
+        </imageobject>
+      </inlinemediaobject><emphasis role="strong">截图 03 ·
+      选中并复制</emphasis><literal>03-select-text.png</literal>
+    </para>
+  </figure>
+</section>
+</presentation-page>
+<presentation-page>
+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="演示时看讲稿">
+  <title>演示时看讲稿</title>
+  <para>
+    F2翻一页，看看讲稿怎样跟着切换
+  </para>
+  <para>
+    打开 <link xlink:href="../examples/05-html-slides.html">两页 HTML
+    示例</link>，按 F2 调出讲稿窗。预览会显示 Markdown
+    标题、列表、加粗和斜体。点「编辑」修改当前页，或从「⋯ →
+    新建讲稿」开始。翻页和收起讲稿都会保留草稿。首次按 Ctrl+S
+    保存时，默认用演示文档的名字生成 <literal>.notes.md</literal>。
+  </para>
+  <para>
+    有两块屏幕时，首次打开会把讲稿放到演示画面之外的屏幕。之后会记住讲稿窗口的位置和大小，也能用「讲稿菜单
+    → 移到另一屏」手动切换。
+  </para>
+  <para>
+    这份手册的六页各配一段讲稿。打开手册时会自动加载，按 F2
+    可以收起或再次显示。<link xlink:href="guide.notes.md">查看手册讲稿源文件</link>
+  </para>
+</section>
+<variablelist spacing="compact">
+  <varlistentry>
+    <term>
+      PowerPoint 页备注
+    </term>
+    <listitem>
+      <para>
+        打开 PPT 或 PPTX 即可读取。编辑后保存到旁边的同名
+        <literal>.notes.md</literal> 文件。
+      </para>
+    </listitem>
+  </varlistentry>
+  <varlistentry>
+    <term>
+      Markdown 或 TXT 讲稿
+    </term>
+    <listitem>
+      <para>
+        例如把 <literal>课程.pdf</literal> 和
+        <literal>课程.notes.md</literal>
+        放在同一目录，打开课件时就会自动配对。也可以用讲稿菜单选择文件。
+      </para>
+    </listitem>
+  </varlistentry>
+  <varlistentry>
+    <term>
+      每页一段
+    </term>
+    <listitem>
+      <para>
+        用独占一行的 <literal>---</literal>
+        分页。空段也占一页，代码块里的分隔线照常保留。可以直接参考<link xlink:href="../examples/05-html-slides.notes.md">两页讲稿源文件</link>。
+      </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+</presentation-page>
+<presentation-page>
+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="把素材摆成一张桌面拼贴板">
+  <title>把素材摆成一张桌面拼贴板</title>
+  <para>
+    把参考截图、口播提示、几张素材图放到顺手的位置。指向桌面空白处，再按
+    Ctrl+Shift+V 固定剪贴板内容。
+  </para>
+  <figure>
+    <title>用一张截图、一条短便签和少量画笔标记展示拼贴。需要对照时，再并排加第二张图。</title>
+    <para>
+      <inlinemediaobject>
+        <imageobject>
+          <imagedata fileref="data:image/svg+xml;base64,PHN2ZyBjbGFzcz0ic2xvdC1pY29uIiB2aWV3Ym94PSIwIDAgMjQgMjQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNMyAzaDE2djE1SDN6IE01IDhoNnY2SDV6IE0xMyA5aDd2N2gtN3ogTTYgMTJsMi0yIDIgMiIgLz48L3N2Zz4=" role="slot-icon" />
+        </imageobject>
+      </inlinemediaobject><emphasis role="strong">截图 04 ·
+      桌面拼贴和画笔</emphasis><literal>04-compare-and-mark.png</literal>
+    </para>
+  </figure>
+  <variablelist spacing="compact">
+    <varlistentry>
+      <term>
+        调整截图
+      </term>
+      <listitem>
+        <para>
+          在截图上滚动鼠标滚轮可缩放。拖动截图可调整它在桌面上的位置。
+        </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        荧光笔
+      </term>
+      <listitem>
+        <para>
+          Ctrl+Shift+H
+          开启。在截图或悬浮窗上标记会跟随元素。画笔开启时，右键该元素可清除它的标记。
+        </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        激光笔
+      </term>
+      <listitem>
+        <para>
+          Ctrl+Shift+L
+          开启。连续写几笔时，笔迹跟着最后一次停笔计时。停笔 1
+          秒后整组笔迹开始淡出。
+        </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        擦除荧光笔
+      </term>
+      <listitem>
+        <para>
+          保持批注开启，右键浮窗、截图或便签可清除该元素的全部笔迹。右键桌面空白处，或按
+          Ctrl+Shift+Del，可清除桌面笔迹。退出画笔后，也可从截图的右键菜单选择「清除这张图的标记」。
+        </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        退出画笔
+      </term>
+      <listitem>
+        <para>
+          按 Esc
+          回到常规操作。激光笔迹会立即消失，荧光笔迹可用上面的方式擦除。
+        </para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+</section>
+</presentation-page>
+<presentation-page>
+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="现在打开自己的文档">
+  <title>现在打开自己的文档</title>
+  <para>
+    先按 F1 打开控制菜单，看看画笔、截图和悬浮窗设置在哪里。看完按 Esc
+    收起。
+  </para>
+  <para>
+    Ctrl+O📂 选择一份要演示的文件
+  </para>
+  <para>
+    自己制作课件时，可参考
+    <link xlink:href="../examples/05-html-slides.html">两页 HTML
+    示例</link> 和 <link xlink:href="html-slides.md">分页结构与 AI
+    提示词</link>。
+  </para>
+  <section xml:id="常用快捷键">
+    <title>常用快捷键</title>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec align="left" />
+        <colspec align="left" />
+        <thead>
+          <row>
+            <entry>
+              操作
+            </entry>
+            <entry>
+              按键
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry>
+              打开演示文档
+            </entry>
+            <entry>
+              Ctrl+O
+            </entry>
+          </row>
+          <row>
+            <entry>
+              全屏与悬浮切换
+            </entry>
+            <entry>
+              F11
+            </entry>
+          </row>
+          <row>
+            <entry>
+              打开控制菜单
+            </entry>
+            <entry>
+              F1
+            </entry>
+          </row>
+          <row>
+            <entry>
+              显示或隐藏讲稿
+            </entry>
+            <entry>
+              F2
+            </entry>
+          </row>
+          <row>
+            <entry>
+              保存讲稿
+            </entry>
+            <entry>
+              Ctrl+S
+            </entry>
+          </row>
+          <row>
+            <entry>
+              上一页 / 下一页
+            </entry>
+            <entry>
+              ← / →，也可滚动
+            </entry>
+          </row>
+          <row>
+            <entry>
+              缩放悬浮窗
+            </entry>
+            <entry>
+              Ctrl + 滚轮
+            </entry>
+          </row>
+          <row>
+            <entry>
+              复制文档选区
+            </entry>
+            <entry>
+              Ctrl+C
+            </entry>
+          </row>
+          <row>
+            <entry>
+              固定剪贴板内容
+            </entry>
+            <entry>
+              Ctrl+Shift+V
+            </entry>
+          </row>
+          <row>
+            <entry>
+              清除桌面笔迹
+            </entry>
+            <entry>
+              Ctrl+Shift+Del
+            </entry>
+          </row>
+          <row>
+            <entry>
+              退出画笔
+            </entry>
+            <entry>
+              Esc
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+  </section>
+</section>
+</presentation-page>

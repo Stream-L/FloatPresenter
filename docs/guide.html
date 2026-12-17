@@ -90,17 +90,17 @@ footer {padding:28px 0;color:var(--muted);font-size:13px}
 </head>
 <body id="top">
 <header><div class="wrap"><a class="brand" href="#top">浮窗演示</a>
-<nav aria-label="手册章节"><a href="#start">开始演示</a><a href="#read">悬浮阅读</a><a href="#compare">桌面拼贴板</a><a href="#keys">快捷键</a></nav>
+<nav aria-label="手册章节"><a href="#start">开始演示</a><a href="#read">悬浮阅读</a><a href="#notes">讲稿</a><a href="#compare">桌面拼贴板</a><a href="#keys">快捷键</a></nav>
 </div></header>
 <main>
-<section class="hero"><div class="wrap split">
+<section class="hero" data-slide><div class="wrap split">
 <div><h1>从全屏讲解<br>切到现场操作</h1>
-<p class="lead">用同一份课件完成两种工作。先全屏把步骤讲清楚，再把当前页缩到桌面一角，给需要操作的窗口腾出位置。</p>
+<p class="lead">先全屏把步骤讲清楚，再把当前页缩到桌面一角。应用里的讲稿会随手册自动打开，用讲稿窗页码两侧的箭头可以同步翻页。</p>
 <a class="primary" href="#start">完成一次演示</a></div>
 <figure><div class="slot"><svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h16v11H3z M3 8h16 M11 12h10v7H11z"/></svg><strong>截图 01 · 全屏与悬浮</strong><code>01-fullscreen-floating.png</code></div>
 <figcaption>同一页在全屏和桌面悬浮状态下的对照。保留一部分实机操作窗口作为参照。</figcaption></figure>
 </div></section>
-<section id="start"><div class="wrap split">
+<section id="start" data-slide><div class="wrap split">
 <div><h2>先试试全屏和悬浮</h2>
 <div class="try-key"><kbd>F11</kbd><span>👆 现在试一下切换全屏和悬浮</span></div>
 <ol class="steps">
@@ -110,7 +110,7 @@ footer {padding:28px 0;color:var(--muted);font-size:13px}
 <figure><div class="slot"><strong>截图 02 · 右下角提示</strong><code>02-zoom-tooltip.png</code></div>
 <figcaption>鼠标停在悬浮窗右下角留白处，显示 Ctrl + 滚轮的提示。悬停底边和菜单也有各自的操作说明。</figcaption></figure>
 </div></section>
-<section id="read" class="reading"><div class="wrap">
+<section id="read" class="reading" data-slide><div class="wrap">
 <h2>边操作边查阅文档</h2>
 <p>用 TXT、HTML、Markdown、DOCX 或 EPUB 打开操作步骤。滚到需要的段落，拖选文字并按 <kbd>Ctrl+C</kbd> 复制，再用 <kbd>Ctrl+V</kbd> 粘贴到记事本。在悬浮时也可以点 <a href="https://example.org/">示例链接</a> 试一下。</p>
 <div class="shift">
@@ -122,7 +122,18 @@ footer {padding:28px 0;color:var(--muted);font-size:13px}
 <figure><div class="slot"><svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z M15 3v4h4 M8 10h7m-7 4h4m4-1v6"/></svg><strong>截图 03 · 选中并复制</strong><code>03-select-text.png</code></div>
 <figcaption>用内置示例目录中的任意文档，选中一两行并保留可见的选区。</figcaption></figure>
 </div></div></section>
-<section id="compare" class="tools"><div class="wrap">
+<section id="notes" data-slide><div class="wrap split">
+<div><h2>演示时看讲稿</h2>
+<div class="try-key"><kbd>F2</kbd><span>翻一页，看看讲稿怎样跟着切换</span></div>
+<p>打开 <a href="../examples/05-html-slides.html">两页 HTML 示例</a>，按 <kbd>F2</kbd> 调出讲稿窗。预览会显示 Markdown 标题、列表、加粗和斜体。点「编辑」修改当前页，或从「⋯ → 新建讲稿」开始。翻页和收起讲稿都会保留草稿。首次按 <kbd>Ctrl+S</kbd> 保存时，默认用演示文档的名字生成 <code>.notes.md</code>。</p>
+<p>有两块屏幕时，首次打开会把讲稿放到演示画面之外的屏幕。之后会记住讲稿窗口的位置和大小，也能用「讲稿菜单 → 移到另一屏」手动切换。</p>
+<p>这份手册的六页各配一段讲稿。打开手册时会自动加载，按 <kbd>F2</kbd> 可以收起或再次显示。<a href="guide.notes.md">查看手册讲稿源文件</a></p></div>
+<dl class="formats">
+<div><dt>PowerPoint 页备注</dt><dd>打开 PPT 或 PPTX 即可读取。编辑后保存到旁边的同名 <code>.notes.md</code> 文件。</dd></div>
+<div><dt>Markdown 或 TXT 讲稿</dt><dd>例如把 <code>课程.pdf</code> 和 <code>课程.notes.md</code> 放在同一目录，打开课件时就会自动配对。也可以用讲稿菜单选择文件。</dd></div>
+<div><dt>每页一段</dt><dd>用独占一行的 <code>---</code> 分页。空段也占一页，代码块里的分隔线照常保留。可以直接参考<a href="../examples/05-html-slides.notes.md">两页讲稿源文件</a>。</dd></div>
+</dl></div></section>
+<section id="compare" class="tools" data-slide><div class="wrap">
 <h2>把素材摆成一张桌面拼贴板</h2>
 <p>把参考截图、口播提示、几张素材图放到顺手的位置。指向桌面空白处，再按 <kbd>Ctrl+Shift+V</kbd> 固定剪贴板内容。</p>
 <div class="split">
@@ -136,7 +147,7 @@ footer {padding:28px 0;color:var(--muted);font-size:13px}
 <div><dt>退出画笔</dt><dd>按 <kbd>Esc</kbd> 回到常规操作。激光笔迹会立即消失，荧光笔迹可用上面的方式擦除。</dd></div>
 </dl></div>
 </div></section>
-<section id="keys"><div class="wrap">
+<section id="keys" data-slide><div class="wrap">
 <h2>现在打开自己的文档</h2><p>先按 <kbd>F1</kbd> 打开控制菜单，看看画笔、截图和悬浮窗设置在哪里。看完按 <kbd>Esc</kbd> 收起。</p>
 <div class="try-key"><kbd>Ctrl+O</kbd><span>📂 选择一份要演示的文件</span></div>
 <p>自己制作课件时，可参考 <a href="../examples/05-html-slides.html">两页 HTML 示例</a> 和 <a href="html-slides.md">分页结构与 AI 提示词</a>。</p><h3>常用快捷键</h3>
@@ -145,6 +156,8 @@ footer {padding:28px 0;color:var(--muted);font-size:13px}
 <tr><td>打开演示文档</td><td><kbd>Ctrl+O</kbd></td></tr>
 <tr><td>全屏与悬浮切换</td><td><kbd>F11</kbd></td></tr>
 <tr><td>打开控制菜单</td><td><kbd>F1</kbd></td></tr>
+<tr><td>显示或隐藏讲稿</td><td><kbd>F2</kbd></td></tr>
+<tr><td>保存讲稿</td><td><kbd>Ctrl+S</kbd></td></tr>
 <tr><td>上一页 / 下一页</td><td><kbd>←</kbd> / <kbd>→</kbd>，也可滚动</td></tr><tr><td>缩放悬浮窗</td><td><kbd>Ctrl</kbd> + 滚轮</td></tr>
 <tr><td>复制文档选区</td><td><kbd>Ctrl+C</kbd></td></tr>
 <tr><td>固定剪贴板内容</td><td><kbd>Ctrl+Shift+V</kbd></td></tr>
