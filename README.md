@@ -51,15 +51,11 @@
 
 ## 从源码构建
 
-在 Windows x64 的 PowerShell 中运行 `./scripts/build.ps1`，然后打开 `dist/FloatPresenter/FloatPresenter.exe`。运行 `./scripts/package.ps1 -Version 0.1.0 -InnoCompiler 'C:/path/to/ISCC.exe'` 可使用 Inno Setup 6 构建安装器与 SHA-256 校验文件。如有简体中文 Inno Setup 语言文件，可通过 `-ChineseMessages` 指定。
+在 Windows x64 上安装 [Pandoc](https://pandoc.org/installing.html)，然后在 PowerShell 中运行 `./scripts/build.ps1`。构建结果位于 `dist/FloatPresenter/FloatPresenter.exe`。运行 `./scripts/package.ps1 -Version 0.1.0 -InnoCompiler 'C:/path/to/ISCC.exe'` 可使用 Inno Setup 6 构建安装器与 SHA-256 校验文件。如有简体中文 Inno Setup 语言文件，可通过 `-ChineseMessages` 指定。
 
 `src` 存放 C# 与 WPF 应用代码，`assets` 存放内置引导、图标和字体，`tools` 存放文档转换脚本，`scripts` 和 `packaging` 存放构建与打包文件。使用说明与示例见 `docs` 和 `examples`。
 
-修改 `docs/guide.html` 后，运行以下命令更新随应用打包的分页手册。改动章节顺序或数量时，同时更新 `docs/guide.notes.md`。
-
-```powershell
-pandoc --from=html --to=docbook5 --lua-filter=tools/html-pages.lua --output=docs/guide.pages.docbook docs/guide.html
-```
+使用手册的源文件是 `docs/guide.html`。构建时，Pandoc 会在 `dist/FloatPresenter/docs` 生成应用所用的分页手册。安装后的应用可直接打开内置手册。改动手册章节顺序或数量时，同时更新 `docs/guide.notes.md`。
 
 ## 致谢
 
